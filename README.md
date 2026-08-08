@@ -82,11 +82,16 @@ browser console, which distinguishes a pending activation from a real outage.
 
 ### 4. Domain and deploy
 
+Already set up: the repo is `MinutemenMarketing/MusesNails` and the Vercel
+project `muses-nails` is connected to it, so pushing to `main` deploys to
+production automatically. Live at https://muses-nails.vercel.app
+
+To deploy manually instead: `npx vercel deploy --prod`
+
 - [ ] Purchase the domain and set `SITE_URL` in `lib/business.ts`
       (currently `https://www.musesnailsny.com` as a placeholder)
-- [ ] Push to GitHub, import the repo at vercel.com, framework preset
-      "Next.js", no env vars needed
 - [ ] Add the custom domain in Vercel → Domains, update DNS
+- [ ] Re-activate the booking form for the new domain (see section 3)
 - [ ] After deploy: verify `/sitemap.xml` and `/robots.txt` resolve on the
       production domain
 
