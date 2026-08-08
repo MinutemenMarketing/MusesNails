@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+/*
+  Muses Nails design tokens — light blue theme.
+
+  Palette: cool ice-blue base, powder-blue surfaces, deep ink-navy text,
+  steel-blue for hairlines and accents, a whisper of pale sky.
+
+  Token names keep their original (warm-palette) names so no component
+  markup had to change; only the values were remapped:
+    ivory     → ice blue base       parchment/limestone → powder surfaces
+    espresso  → ink navy text       walnut              → slate secondary
+    gold*     → steel blue accents  blush               → pale sky tint
+
+  Contrast (WCAG AA, measured in-browser against base #F5F8FA):
+    espresso #22303E  → 12.6:1  (body text)
+    walnut   #4E6274  →  5.9:1  (secondary text)
+    gold-ink #34688C  →  5.6:1  (small accent text, eyebrows)
+    gold     #6FA3C7  →  2.5:1  (hairlines and borders only, never text)
+  On the espresso CTA banner: ivory 12.6:1, gold-pale 8.7:1.
+*/
+
+@theme {
+  --color-ivory: #f5f8fa;
+  --color-parchment: #eaf1f6;
+  --color-limestone: #dde8ef;
+  --color-blush: #d9e7f1;
+  --color-espresso: #22303e;
+  --color-walnut: #4e6274;
+  --color-gold: #6fa3c7;
+  --color-gold-ink: #34688c;
+  --color-gold-pale: #b9d3e4;
+
+  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-figtree);
+
+  --tracking-eyebrow: 0.18em;
+
+  --radius-arch: 12rem 12rem 0.75rem 0.75rem;
+
+  --shadow-lift: 0 20px 40px -24px rgb(46 36 25 / 0.35);
+}
+
+body {
+  background: var(--color-ivory);
+  color: var(--color-espresso);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-gold-pale);
+  color: var(--color-espresso);
+}
+
+/* Typography helpers ----------------------------------------------------- */
+
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--color-gold-ink);
+}
+
+/* The arch: signature image frame. Wrapper carries an offset gold hairline
+   that echoes the arch shape, like a vanity mirror behind the photo. */
+
+.arch-frame {
+  position: relative;
+  border-radius: var(--radius-arch);
+}
+
+.arch-frame > .arch-img {
+  border-radius: var(--radius-arch);
+  overflow: hidden;
+  display: block;
+}
+
+.arch-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--color-gold);
+  border-radius: var(--radius-arch);
+  transform: translate(0.75rem, 0.75rem);
+  pointer-events: none;
+}
+
+/* Gold hairline that draws in when revealed. */
+
+.hairline {
+  display: block;
+  height: 1px;
+  background: var(--color-gold);
+  transform-origin: left;
+}
+
+/* Scroll reveal ----------------------------------------------------------- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s ease-out,
+    transform 0.7s ease-out;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal .hairline {
+  transform: scaleX(0);
+  transition: transform 0.9s ease-out 0.2s;
+}
+
+.reveal.is-visible .hairline {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal .hairline {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Focus visibility -------------------------------------------------------- */
+
+:focus-visible {
+  outline: 2px solid var(--color-gold-ink);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
