@@ -37,7 +37,7 @@ export default function ServicesPage() {
             <a
               key={cat.id}
               href={`#${cat.id}`}
-              className="rounded-full border border-espresso/25 px-5 py-2.5 text-sm font-medium text-espresso transition-colors hover:border-gold-ink hover:text-gold-ink"
+              className="btn rounded-full border border-espresso/20 px-5 py-2.5 text-sm font-medium text-espresso hover:border-gold-ink hover:text-gold-ink"
             >
               {cat.title}
             </a>
@@ -76,9 +76,12 @@ export default function ServicesPage() {
                 </thead>
                 <tbody>
                   {cat.items.map((item) => (
-                    <tr key={item.name} className="border-b border-espresso/10 align-top">
+                    <tr
+                      key={item.name}
+                      className="group border-b border-espresso/10 align-top"
+                    >
                       <th scope="row" className="py-5 pr-6 font-normal">
-                        <span className="block font-display text-lg text-espresso">
+                        <span className="block font-display text-lg text-espresso transition-colors duration-500 group-hover:text-gold-ink">
                           {item.name}
                         </span>
                         {item.description && (

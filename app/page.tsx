@@ -28,30 +28,58 @@ export default function HomePage() {
       {/* Hero ------------------------------------------------------------- */}
       <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-12 md:grid-cols-[7fr_5fr] md:gap-16 md:px-8 md:pb-28 md:pt-20">
         <div>
-          <p className="eyebrow">Nail salon · Saint James, NY</p>
-          <h1 className="mt-6 font-display text-5xl leading-[1.05] text-espresso sm:text-6xl md:text-7xl">
-            Good nails take{" "}
-            <span className="italic text-gold-ink">their time.</span>
+          <p className="eyebrow enter">Nail salon · Saint James, NY</p>
+          {/* Each line rises out of its own mask, staggered. CSS-only, so the
+              opening sequence never waits on hydration. */}
+          <h1 className="mt-6 font-display text-[2.75rem] leading-[1.06] text-espresso sm:text-6xl md:text-7xl">
+            <span className="line-mask">
+              <span style={{ "--d": "0.12s" } as React.CSSProperties}>
+                Good nails take
+              </span>
+            </span>
+            <span className="line-mask">
+              <span
+                className="italic text-gold-ink"
+                style={{ "--d": "0.26s" } as React.CSSProperties}
+              >
+                their time.
+              </span>
+            </span>
           </h1>
-          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+          <div
+            className="enter mt-10 flex flex-col gap-3 sm:flex-row"
+            style={{ "--d": "0.5s" } as React.CSSProperties}
+          >
             <Link
               href="/contact#book"
-              className="rounded-full bg-espresso px-8 py-4 text-center text-sm font-semibold text-ivory transition-colors hover:bg-gold-ink"
+              className="btn group rounded-full bg-espresso px-8 py-4 text-center text-sm font-semibold text-ivory hover:bg-gold-ink"
             >
               Request an appointment
+              <span
+                aria-hidden="true"
+                className="ml-2 inline-block transition-transform duration-500 ease-out group-hover:translate-x-1"
+              >
+                →
+              </span>
             </Link>
             <a
               href={BUSINESS.telHref}
-              className="rounded-full border border-espresso px-8 py-4 text-center text-sm font-semibold text-espresso transition-colors hover:border-gold-ink hover:text-gold-ink"
+              className="btn rounded-full border border-espresso px-8 py-4 text-center text-sm font-semibold text-espresso hover:border-gold-ink hover:text-gold-ink"
             >
               Call {BUSINESS.phoneDisplay}
             </a>
           </div>
-          <p className="mt-6 text-xs tracking-wide text-walnut">
+          <p
+            className="enter mt-6 text-xs tracking-wide text-walnut"
+            style={{ "--d": "0.62s" } as React.CSSProperties}
+          >
             Tue–Sat 10 AM–7 PM · Sun 10 AM–6 PM · Closed Monday
           </p>
         </div>
-        <div className="arch-frame mx-auto w-full max-w-sm md:max-w-none">
+        <div
+          className="arch-frame frame-in mx-auto w-full max-w-sm md:max-w-none"
+          style={{ "--d": "0.2s" } as React.CSSProperties}
+        >
           <div className="arch-img relative aspect-[4/5] bg-limestone">
             {/* TODO: replace with a real hero photo shot in the Muses studio. */}
             <Image
@@ -60,7 +88,7 @@ export default function HomePage() {
               fill
               priority
               sizes="(max-width: 768px) 90vw, 420px"
-              className="object-cover"
+              className="tone object-cover"
             />
           </div>
         </div>
