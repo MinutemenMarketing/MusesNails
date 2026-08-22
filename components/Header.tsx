@@ -1,9 +1,11 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { BUSINESS } from "@/lib/business";
+import type { Logo } from "@/lib/logo";
 
 const NAV = [
   { href: "/", label: "Home" },
@@ -13,7 +15,7 @@ const NAV = [
   { href: "/contact", label: "Contact" },
 ] as const;
 
-export default function Header() {
+export default function Header({ logo }: { logo: Logo | null }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -49,11 +51,29 @@ export default function Header() {
           scrolled ? "h-16 md:h-[4.5rem]" : "h-16 md:h-20"
         }`}
       >
+        {/* Brand: logo mark plus wordmark, top-left. The mark appears as soon
+            as public/images/logo.* exists; until then the wordmark stands
+            alone. */}
         <Link
           href="/"
-          className="font-display text-xl tracking-wide text-espresso md:text-2xl"
+          aria-label={`${BUSINESS.name} — home`}
+          className="group flex items-center gap-3"
         >
-          Muses <span className="italic text-gold-ink">Nails</span>
+          {logo && (
+            <Image
+              src={logo.src}
+              alt=""
+              width={logo.width}
+              height={logo.height}
+              priority
+              className={`w-auto object-contain [transition:height_0.5s_var(--ease-out-expo)] ${
+                scrolled ? "h-9 md:h-10" : "h-10 md:h-12"
+              }`}
+            />
+          )}
+          <span className="font-display text-xl tracking-wide text-espresso md:text-2xl">
+            Muses <span className="italic text-gold-ink">Nails</span>
+          </span>
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-8 md:flex">

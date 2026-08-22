@@ -5,7 +5,11 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import StickyCallBar from "@/components/StickyCallBar";
 import { BUSINESS, SITE_URL } from "@/lib/business";
+import { getLogo } from "@/lib/logo";
 import { nailSalonSchema } from "@/lib/schema";
+
+// Resolved once at build time. Drives both the header mark and the favicon.
+const logo = getLogo();
 
 const fraunces = Fraunces({
   variable: "--font-fraunces",
@@ -36,6 +40,15 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
   },
+  // Falls back to Next's default icon handling until the logo file is added.
+  ...(logo
+    ? {
+        icons: {
+          icon: [{ url: logo.src, type: logo.type }],
+          apple: [{ url: logo.src }],
+        },
+      }
+    : {}),
 };
 
 export default function RootLayout({
@@ -55,7 +68,7 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <Header />
+        <Header logo={logo} />
         <main id="main" className="flex-1">
           {children}
         </main>

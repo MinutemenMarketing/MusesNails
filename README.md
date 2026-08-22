@@ -47,6 +47,29 @@ Service menu and pricing: `lib/services.ts`. Gallery items: `lib/gallery.ts`.
       theme cards with verbatim Google reviews (see TODO in
       `components/ReviewCard.tsx`)
 
+### 2a. Add the logo (one file, no code changes)
+
+Save the logo as **`public/images/logo.png`** (`.svg`, `.jpg`, and `.webp` also
+work — first match wins, in that order). On the next build it automatically:
+
+- appears in the header top-left, next to the "Muses Nails" wordmark
+- becomes the favicon and the Apple touch icon
+
+Dimensions are read out of the file at build time, so there is no layout shift.
+Until the file exists the header shows the wordmark alone and the site uses the
+browser's default icon — nothing breaks.
+
+Prefer a transparent PNG or an SVG. The mark renders 40px tall (48px on
+desktop), shrinking slightly once the header goes into its scrolled state.
+
+Wiring lives in `lib/logo.ts`. Note: `app/favicon.ico` was deleted on purpose —
+a file there overrides the metadata icon and would beat the logo.
+
+**Site colours are not yet matched to the logo.** The whole palette is nine
+tokens at the top of `app/globals.css` (`@theme`); re-theming means editing
+those values only. Recheck contrast after any change — the current ratios are
+recorded in the comment directly above them.
+
 ### 2. Replace placeholder images (all stock, all in `/public/images`)
 
 | File | Replace with |
